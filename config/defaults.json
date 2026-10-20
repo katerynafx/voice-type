@@ -3,7 +3,8 @@
   "dotSize": 0.62,
   "shape": "circle",
   "response": 0.2,
-
+  "trail": 1.6,
+  "trailWidth": 0.45,
   "gain": 1,
   "gate": 0.1,
   "swell": 0.9,
@@ -12,7 +13,6 @@
   "kick": 0.8,
   "tremble": 0.35,
   "smoothing": 0.5,
-
   "idleText": "VOICE",
   "maxWords": 3,
   "hold": 3,
@@ -24,13 +24,11 @@
   "uppercase": true,
   "tracking": 0,
   "lineHeight": 0.95,
-
   "mode": "dots",
   "gooBlur": 9,
   "palette": "night",
   "bg": "#0a208f",
   "ink": "#f2efe9",
-
   "word": "VOICE",
   "showWord": true,
   "wordScale": 0.86,
@@ -41,19 +39,23 @@
   "wordOwnColor": true,
   "wordColor": "#000000",
   "wordInvert": false,
-
   "showLabels": true,
   "num": "03",
   "title": "Voice experiment",
   "capLeft": "Realtime / Voice / Web Audio",
   "capRight": "Interactive / Visual study / 003",
-
+  "order": "left to right",
+  "stagger": 0,
+  "morphScatter": 0,
+  "morphSwirl": 0,
+  "turbulence": 0,
+  "gravity": 0,
+  "speedLimit": 80,
   "mouseMode": "repel",
   "mouseRadius": 90,
   "mouseForce": 2.1,
   "spring": 0.1,
   "damping": 0.8,
-
   "sound": false,
   "volume": 0.6,
   "droneVol": 0.5,

@@ -37,7 +37,7 @@ Allow microphone access and talk. Click once to enable sound (use headphones, or
 config/
   defaults.json     every default value (the single source of truth)
   controls.json     how each value appears in the panel: group, label, range, step
-  presets.json      named looks: Round dots (default), Fine rings, Streaks, Gooey
+  presets.json      named looks: Round dots (default), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust
 src/
   main.js           entry: build the app, then start the loop (or record mode)
   app.js            wires voice, speech, text, dots, page, sound and panel together
@@ -64,7 +64,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together
 3. **Text to dots:** the words are laid out in the biggest font size that fits and drawn on a hidden canvas. A grid of dots (`spacing`) is placed wherever there is ink. The existing dots keep their left to right order, so the old text flows into the new one; extra dots appear from random places or shrink away.
 4. **Voice forces:** loudness swells the dots and shakes them, pitch sets a travelling wave (low voice = long slow wave, high voice = tight fast wave), hissy sounds push the dots outward, and each new word kicks them. Every dot sits on a spring at its place in the text.
 5. **Cursor:** repels, attracts or swirls the dots, and fast swipes drag them along.
-6. **Page:** a giant word ("VOICE") with side captions sits behind the canvas, in the same layout as FORM and BODY.
+6. **Motion (panel group "Motion"):** how the text changes into the next one. `change order` (left to right, top to bottom, centre out, random ...) pairs old dots with new places, `change wave` makes the dots start moving one after another over a number of seconds, `burst` and `swirl` kick each dot when its turn comes, `pull to letters` and `friction` set the spring (low friction overshoots and wobbles), `air flow` and `gravity` move the dots all the time, `speed limit` caps how fast they can go. With the streaks shape, `streak length` and `streak width` set how the lines look.
+7. **Page:** a giant word ("VOICE") with side captions sits behind the canvas, in the same layout as FORM and BODY.
 
 ## Sound
 
@@ -83,7 +84,7 @@ All sound goes through a generated convolution reverb and a compressor.
 Press **Settings** (bottom right) or `g`.
 
 - Every change is **saved automatically** in this browser (localStorage) and restored on the next visit. **Reset to default** clears it.
-- **Presets** (top of the panel): Round dots (default), Fine rings, Streaks, Gooey. Add your own in `config/presets.json`.
+- **Presets** (top of the panel): Round dots (default), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust. Add your own in `config/presets.json`.
 - **Copy settings (JSON)** copies the current values. Paste them over `config/defaults.json` to make them the new defaults, then run `npm run docs`.
 - Any value can also be set from the URL, e.g. `?spacing=5&shape=ring` or `?preset=Gooey`. URL values win over saved ones.
 
@@ -105,6 +106,8 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | dotSize (size) | 0.62 |
 |  | shape | `circle` |
 |  | response (grow / shrink speed) | 0.2 |
+|  | trail (streak length (streaks shape)) | 1.6 |
+|  | trailWidth (streak width) | 0.45 |
 | **Voice** | gain (mic gain) | 1 |
 |  | gate (noise gate) | 0.1 |
 |  | smoothing | 0.5 |
@@ -113,6 +116,15 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | burst (scatter (s, f, sh)) | 0.8 |
 |  | kick (kick (each word)) | 0.8 |
 |  | tremble | 0.35 |
+| **Motion** | spring (pull to letters) | 0.1 |
+|  | damping (friction (low = overshoot)) | 0.8 |
+|  | order (change order) | `left to right` |
+|  | stagger (change wave (seconds)) | 0 |
+|  | morphScatter (burst when changing) | 0 |
+|  | morphSwirl (swirl when changing) | 0 |
+|  | turbulence (air flow) | 0 |
+|  | gravity | 0 |
+|  | speedLimit (speed limit) | 80 |
 | **Text** | idleText (idle text) | `VOICE` |
 |  | maxWords (words on screen) | 3 |
 |  | hold (keep text (seconds)) | 3 |
@@ -147,8 +159,6 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 | **Mouse** | mouseMode (mode) | `repel` |
 |  | mouseRadius (radius) | 90 |
 |  | mouseForce (force) | 2.1 |
-|  | spring (spring back) | 0.1 |
-|  | damping | 0.8 |
 | **Sound** | sound (on (use headphones)) | off |
 |  | volume | 0.6 |
 |  | droneVol (voice pad) | 0.5 |

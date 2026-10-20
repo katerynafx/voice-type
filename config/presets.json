@@ -17,5 +17,26 @@
     "spacing": 9,
     "dotSize": 0.7,
     "gooBlur": 11
+  },
+  "Wave change": {
+    "stagger": 0.8,
+    "order": "left to right",
+    "morphSwirl": 1.5,
+    "damping": 0.84
+  },
+  "Explode and gather": {
+    "morphScatter": 3,
+    "stagger": 0.25,
+    "order": "center out",
+    "damping": 0.86,
+    "spring": 0.07
+  },
+  "Falling dust": {
+    "gravity": 0.6,
+    "turbulence": 1,
+    "order": "random",
+    "stagger": 0.5,
+    "damping": 0.9,
+    "spring": 0.05
   }
 }

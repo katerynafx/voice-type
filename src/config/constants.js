@@ -1,3 +1,5 @@
+import { ORDERS } from '../sim/particles.js';
+
 // Fixed option lists. config/controls.json refers to them by name ("options": "palettes").
 
 export const PALETTES = {
@@ -43,6 +45,7 @@ export const SHAPES = ['circle', 'square', 'diamond', 'ring', 'line'];
 /** Option lists by the names used in config/controls.json. */
 export const OPTIONS = {
   shapes: SHAPES,
+  orders: ORDERS,
   palettes: Object.keys(PALETTES),
   scales: Object.keys(SCALES),
   roots: Object.keys(ROOTS),

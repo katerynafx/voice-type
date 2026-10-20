@@ -1,4 +1,4 @@
-function shapePath(c, shape, px, py, rr, vx, vy) {
+function shapePath(c, shape, px, py, rr, vx, vy, trail) {
   if (shape === 'square') c.rect(px - rr, py - rr, rr * 2, rr * 2);
   else if (shape === 'diamond') {
     c.moveTo(px, py - rr);
@@ -9,7 +9,7 @@ function shapePath(c, shape, px, py, rr, vx, vy) {
   } else if (shape === 'line') {
     // a short streak along the direction of travel
     c.moveTo(px, py);
-    c.lineTo(px - vx * 1.6, py - vy * 1.6 - 0.01);
+    c.lineTo(px - vx * trail, py - vy * trail - 0.01);
   } else {
     c.moveTo(px + rr, py);
     c.arc(px, py, rr, 0, Math.PI * 2);
@@ -22,7 +22,7 @@ function shapePath(c, shape, px, py, rr, vx, vy) {
  * `t` the time in seconds. Returns what the sound needs to know about this step.
  */
 export function stepDots(ctx, { p, pointer, params, color, voice, onset = 0, t, cx, cy }) {
-  const { x, y, vx, vy, r, tx, ty, seed, on, W, H } = p;
+  const { x, y, vx, vy, r, tx, ty, nx, ny, wait, seed, on, W, H } = p;
   const s = params.spacing,
     maxR = s * params.dotSize;
   const R = params.mouseRadius,
@@ -43,6 +43,11 @@ export function stepDots(ctx, { p, pointer, params, color, voice, onset = 0, t, 
     scatter = voice.bright * L * params.burst * s * 0.9,
     kick = onset * params.kick * s * 1.4;
 
+  const flow = params.turbulence * s * 0.12,
+    flowK = 0.006,
+    grav = params.gravity * 0.2,
+    vmax = params.speedLimit;
+
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = ctx.strokeStyle = color;
   ctx.beginPath();
@@ -50,6 +55,16 @@ export function stepDots(ctx, { p, pointer, params, color, voice, onset = 0, t, 
   let mouseHits = 0;
   for (let i = 0; i < p.high; i++) {
     const sd = seed[i];
+    if (wait[i] > 0 && --wait[i] <= 0) {
+      // this dot's turn to change: take the new target, with an optional burst and swirl
+      tx[i] = nx[i];
+      ty[i] = ny[i];
+      const bx = x[i] - cx,
+        by = y[i] - cy,
+        bd = Math.hypot(bx, by) + 0.01;
+      vx[i] += (Math.random() - 0.5) * params.morphScatter * s * 3 - (by / bd) * params.morphSwirl * s * 2;
+      vy[i] += (Math.random() - 0.5) * params.morphScatter * s * 3 + (bx / bd) * params.morphSwirl * s * 2;
+    }
     const target = on[i] ? maxR * (0.75 + 0.25 * sd) * (1 + params.swell * L * (0.3 + 0.7 * sd)) : 0;
     r[i] += (target - r[i]) * params.response;
 
@@ -57,7 +72,12 @@ export function stepDots(ctx, { p, pointer, params, color, voice, onset = 0, t, 
     const gx = tx[i],
       gy = ty[i] + (on[i] ? waveAmp * Math.sin(gx * waveK + wavePhase) : 0);
     let ax = (gx - x[i]) * params.spring,
-      ay = (gy - y[i]) * params.spring;
+      ay = (gy - y[i]) * params.spring + grav;
+    if (flow) {
+      // slow swirling air that moves every dot, independent of the voice
+      ax += Math.sin(y[i] * flowK + t * 0.9 + sd * 6) * flow;
+      ay += Math.cos(x[i] * flowK + t * 0.7 + sd * 6) * flow;
+    }
     const ox = x[i] - cx,
       oy = y[i] - cy,
       od = Math.hypot(ox, oy) + 0.01;
@@ -94,15 +114,20 @@ export function stepDots(ctx, { p, pointer, params, color, voice, onset = 0, t, 
     }
     vx[i] = (vx[i] + ax) * params.damping;
     vy[i] = (vy[i] + ay) * params.damping;
+    const sp = Math.hypot(vx[i], vy[i]);
+    if (sp > vmax) {
+      vx[i] *= vmax / sp;
+      vy[i] *= vmax / sp;
+    }
     x[i] += vx[i];
     y[i] += vy[i];
 
     const rr = r[i];
     if (rr < 0.4) continue;
-    shapePath(ctx, shape, x[i], y[i], rr, vx[i], vy[i]);
+    shapePath(ctx, shape, x[i], y[i], rr, vx[i], vy[i], params.trail);
   }
   if (ring || line) {
-    ctx.lineWidth = line ? Math.max(0.8, maxR * 0.45) : Math.max(0.6, maxR * 0.2);
+    ctx.lineWidth = line ? Math.max(0.5, maxR * params.trailWidth) : Math.max(0.6, maxR * 0.2);
     ctx.lineCap = 'round';
     ctx.stroke();
   } else ctx.fill();

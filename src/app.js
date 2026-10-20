@@ -58,7 +58,7 @@ export function createApp({ search = location.search } = {}) {
     const t = textTargets(text || params.idleText, params, app.W, app.H);
     cx = t.cx;
     cy = t.cy;
-    p.retarget(t);
+    p.retarget(t, { order: params.order, stagger: params.stagger });
   };
 
   app.retarget = () => {
