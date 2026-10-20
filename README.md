@@ -1,0 +1,179 @@
+# Voice Type
+
+An interactive voice experiment: you speak, and your words appear as big letters made of dots. The dots swell with your loudness, ripple with your pitch, scatter on hissy sounds like "s", and jump at the start of every word. Move the cursor through the text to push the dots away. A live settings panel tunes every part of the look and sound. Visual study 003, after [particle-blob](https://github.com/katerynafx/particle-blob) (FORM) and [camera-dots](https://github.com/katerynafx/camera-dots) (BODY).
+
+![Voice Type screenshot](docs/screenshot.jpg)
+
+Built with the browser's Web Audio and Web Speech APIs and [lil-gui](https://lil-gui.georgealways.com) (v0.19.2), bundled with [Vite](https://vite.dev). No audio files: all sound is synthesized live.
+
+## Quick start
+
+Requires Node 20+, a microphone and Chrome (or Edge, Safari) for speech to text.
+
+```bash
+npm install
+npm run dev        # http://localhost:5175 (FORM uses 5173, BODY uses 5174)
+```
+
+Allow microphone access and talk. Click once to enable sound (use headphones, or the speakers feed back into the microphone). The microphone only works on `localhost` or HTTPS.
+
+- **Speech to text** uses the browser's own recognizer. In Chrome the audio is sent to Google for transcription. Set the language in the panel (`Text > language`, for example `en-US` or `uk-UA`).
+- **No speech recognition** (Firefox) or you prefer typing: press `T`, type, press Enter. The dots react to your voice either way.
+
+| Command           | What it does                                                  |
+| ----------------- | ------------------------------------------------------------- |
+| `npm run dev`     | dev server with hot reload                                    |
+| `npm run build`   | production build into `dist/` (relative paths, host anywhere) |
+| `npm run preview` | serve the production build                                    |
+| `npm test`        | unit tests (voice analysis, text layout, settings, WAV)       |
+| `npm run lint`    | ESLint                                                        |
+| `npm run format`  | Prettier                                                      |
+| `npm run docs`    | regenerate the settings table below from `config/*.json`      |
+| `npm run render`  | render video reels from a voice recording (see below)         |
+
+## Project layout
+
+```
+config/
+  defaults.json     every default value (the single source of truth)
+  controls.json     how each value appears in the panel: group, label, range, step
+  presets.json      named looks: Round dots (default), Fine rings, Streaks, Gooey
+src/
+  main.js           entry: build the app, then start the loop (or record mode)
+  app.js            wires voice, speech, text, dots, page, sound and panel together
+  config/           settings.js (defaults < preset < saved < URL), constants.js (palettes, scales, fonts)
+  voice/            analysis.js (loudness, pitch, hiss), input.js (microphone, video timeline), speech.js, words.js
+  text/             layout.js (line breaks, font size), targets.js (letters -> dot positions)
+  sim/              particles.js (dot arrays, retargeting), pointer.js (cursor state)
+  render/           dots.js (physics and drawing), page.js (word, labels, colours)
+  audio/            graph.js, voices.js, music.js (scales, snapping), engine.js
+  ui/               panel.js (settings panel from controls.json), keys.js (shortcuts)
+  record/           ?record=1 mode: drawn cursor, offline audio, WAV encoder
+  styles/main.css
+scripts/            render.mjs (video reels), gen-settings-docs.js
+tests/              vitest
+docs/               ARCHITECTURE.md, RECORDING.md, screenshot
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together.
+
+## How it works
+
+1. **Voice analysis:** every frame, the last ~40 ms of microphone audio gives a loudness (`level`), a pitch (autocorrelation, 70 to 500 Hz), a hissiness measure (zero crossings: "s", "f", "sh" are high, vowels low) and an onset (a quick rise, the start of a word).
+2. **Words:** the browser's speech recognizer sends the sentence as you speak. The newest few words (`words on screen`) are shown; after a pause (`keep text`) the idle text returns.
+3. **Text to dots:** the words are laid out in the biggest font size that fits and drawn on a hidden canvas. A grid of dots (`spacing`) is placed wherever there is ink. The existing dots keep their left to right order, so the old text flows into the new one; extra dots appear from random places or shrink away.
+4. **Voice forces:** loudness swells the dots and shakes them, pitch sets a travelling wave (low voice = long slow wave, high voice = tight fast wave), hissy sounds push the dots outward, and each new word kicks them. Every dot sits on a spring at its place in the text.
+5. **Cursor:** repels, attracts or swirls the dots, and fast swipes drag them along.
+6. **Page:** a giant word ("VOICE") with side captions sits behind the canvas, in the same layout as FORM and BODY.
+
+## Sound
+
+Everything is **synthesized live with the Web Audio API**: no samples, no files. Sound is off by default; press **Sound off/on** (browsers block audio before a click).
+
+- **Voice pad:** detuned saws through a low-pass filter. Its volume follows how loud you are, its brightness follows how hissy you are, and its note follows your pitch, snapped to the chosen scale, an octave below your voice.
+- **Word bells:** every new word rings a bell, higher for a higher voice.
+- **Mouse plucks:** the cursor brushing through the dots plays short plucked notes.
+- **Click chord:** three quick bell notes.
+- Scales: major / minor pentatonic, dorian, lydian, whole tone, japanese; any root note.
+
+All sound goes through a generated convolution reverb and a compressor.
+
+## Settings
+
+Press **Settings** (bottom right) or `g`.
+
+- Every change is **saved automatically** in this browser (localStorage) and restored on the next visit. **Reset to default** clears it.
+- **Presets** (top of the panel): Round dots (default), Fine rings, Streaks, Gooey. Add your own in `config/presets.json`.
+- **Copy settings (JSON)** copies the current values. Paste them over `config/defaults.json` to make them the new defaults, then run `npm run docs`.
+- Any value can also be set from the URL, e.g. `?spacing=5&shape=ring` or `?preset=Gooey`. URL values win over saved ones.
+
+Keys: `T` or `Enter` type a phrase, `1` dots, `2` blob, `space` next palette, `w` word, `m` mute, `s` save image, `+`/`-` density, `g` settings.
+
+To add or change a setting, edit `config/defaults.json` (value) and `config/controls.json` (panel entry), and read it from `params` in the code. A test checks that the two files stay in sync.
+
+### Current default settings
+
+<details>
+<summary>Show values</summary>
+
+<!-- prettier-ignore-start -->
+<!-- settings:start -->
+
+| Group | Setting | Value |
+|---|---|---|
+| **Dots** | spacing | 7 |
+|  | dotSize (size) | 0.62 |
+|  | shape | `circle` |
+|  | response (grow / shrink speed) | 0.2 |
+| **Voice** | gain (mic gain) | 1 |
+|  | gate (noise gate) | 0.1 |
+|  | smoothing | 0.5 |
+|  | swell (swell (loudness)) | 0.9 |
+|  | wave (ripple (pitch)) | 0.55 |
+|  | burst (scatter (s, f, sh)) | 0.8 |
+|  | kick (kick (each word)) | 0.8 |
+|  | tremble | 0.35 |
+| **Text** | idleText (idle text) | `VOICE` |
+|  | maxWords (words on screen) | 3 |
+|  | hold (keep text (seconds)) | 3 |
+|  | lang (language (en-US, uk-UA)) | `en-US` |
+|  | textScale (size) | 0.9 |
+|  | font | `Arial Black` |
+|  | weight | 900 |
+|  | italic | off |
+|  | uppercase | on |
+|  | tracking (letter spacing) | 0 |
+|  | lineHeight (line height) | 0.95 |
+| **Look** | mode | `dots` |
+|  | gooBlur (blob softness) | 9 |
+|  | palette | `night` |
+|  | bg (background) | `#0a208f` |
+|  | ink (dots) | `#f2efe9` |
+| **Page word** | word (big word) | `VOICE` |
+|  | showWord (show word) | on |
+|  | wordScale (size) | 0.86 |
+|  | offsetY (move up / down) | 0 |
+|  | wordOpacity (opacity) | 0 |
+|  | outline (outline only) | off |
+|  | outlineWidth (outline width) | 5.5 |
+|  | wordOwnColor (own color) | on |
+|  | wordColor (word color) | `#000000` |
+|  | wordInvert (invert dots over word) | off |
+| **Page** | showLabels (show labels) | on |
+|  | num (number) | `03` |
+|  | title | `Voice experiment` |
+|  | capLeft (left caption ( / = new line)) | `Realtime / Voice / Web Audio` |
+|  | capRight (right caption) | `Interactive / Visual study / 003` |
+| **Mouse** | mouseMode (mode) | `repel` |
+|  | mouseRadius (radius) | 90 |
+|  | mouseForce (force) | 2.1 |
+|  | spring (spring back) | 0.1 |
+|  | damping | 0.8 |
+| **Sound** | sound (on (use headphones)) | off |
+|  | volume | 0.6 |
+|  | droneVol (voice pad) | 0.5 |
+|  | notesVol (word bells) | 0.6 |
+|  | plucksVol (mouse plucks) | 0.6 |
+|  | reverb | 0.71 |
+|  | root | `C` |
+|  | scale | `lydian` |
+
+<!-- settings:end -->
+<!-- prettier-ignore-end -->
+
+</details>
+
+## Recording reels
+
+`npm run render` turns a voice recording into finished reels. The voice is analysed ahead of time, the transcript is timed onto the loud parts, and the page plays it frame by frame (`?record=1`) with a scripted cursor. The soundtrack is rendered offline and mixed with your original voice. Each run writes horizontal (1920x1080) and vertical (1080x1920) MP4s, with and without a drawn cursor. Needs `ffmpeg` and Google Chrome.
+
+```bash
+npm run render -- clips/my-voice.m4a --say "Hello. This is voice. Speak and the dots follow you." --name my-voice
+```
+
+See [docs/RECORDING.md](docs/RECORDING.md) for all options and recording tips.
+
+## Notes
+
+- `clips/` (source recordings) and `.render/` (temporary frames) are git-ignored.
+- Lower the dot density (bigger `spacing`) if it runs slowly; fine rings are the heaviest.

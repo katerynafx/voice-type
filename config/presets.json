@@ -1,0 +1,21 @@
+{
+  "Round dots": {},
+  "Fine rings": {
+    "spacing": 5,
+    "dotSize": 0.76,
+    "shape": "ring"
+  },
+  "Streaks": {
+    "spacing": 8,
+    "dotSize": 0.5,
+    "shape": "line",
+    "damping": 0.88,
+    "wave": 0.8
+  },
+  "Gooey": {
+    "mode": "blob",
+    "spacing": 9,
+    "dotSize": 0.7,
+    "gooBlur": 11
+  }
+}

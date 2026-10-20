@@ -1,0 +1,294 @@
+:root {
+  --bg: #0a208f;
+  --ink: #f2efe9;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --m: max(3vw, 24px);
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+/* layers: word behind, dots in the middle, interface on top */
+#stage,
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#stage {
+  z-index: 0;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 1;
+  touch-action: none;
+}
+canvas.goo {
+  filter: url(#goo);
+}
+#ui {
+  z-index: 2;
+}
+
+.label {
+  font: 500 11px/1.55 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* giant word with side captions and rules */
+#hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  padding: 0 max(5.5vw, var(--m));
+}
+#hero .cap {
+  font-size: 12px;
+}
+#hero .cap.right {
+  text-align: right;
+}
+#hero .rule {
+  flex: 1;
+  height: 1.2px;
+  background: currentColor;
+  margin: 0 18px;
+  min-width: 0;
+}
+#word {
+  font:
+    900 100px/0.8 'Arial Black',
+    var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding-top: 0.04em;
+}
+body.no-word #word {
+  visibility: hidden;
+}
+body.no-labels .label,
+body.no-labels .rule {
+  visibility: hidden;
+}
+
+/* corners */
+#top {
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  top: max(6.5vh, 40px);
+  display: flex;
+  align-items: baseline;
+}
+#top .num {
+  font: 500 15px/1 var(--sans);
+  letter-spacing: 0;
+  width: 70px;
+}
+#top .year {
+  margin-left: auto;
+  margin-right: 22px;
+}
+#live {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  align-self: center;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+#live.on {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(0.55);
+    opacity: 0.5;
+  }
+}
+
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(4.5vh, 30px);
+  text-align: center;
+}
+
+.pill {
+  position: absolute;
+  bottom: 20px;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 10px 14px;
+  font:
+    500 11px/1 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.pill:hover,
+.pill[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+#say {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: max(3.5vh, 22px);
+  width: min(420px, 70vw);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  padding: 10px 16px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  outline: none;
+}
+#say::placeholder {
+  color: var(--ink);
+  opacity: 0.55;
+}
+#soundBtn {
+  left: 24px;
+}
+#setBtn {
+  right: 24px;
+}
+
+/* settings panel restyled to match the page */
+body .lil-gui {
+  --background-color: var(--bg);
+  --text-color: var(--ink);
+  --title-background-color: var(--bg);
+  --title-text-color: var(--ink);
+  --widget-color: color-mix(in srgb, var(--ink) 9%, var(--bg));
+  --hover-color: color-mix(in srgb, var(--ink) 16%, var(--bg));
+  --focus-color: color-mix(in srgb, var(--ink) 20%, var(--bg));
+  --number-color: var(--ink);
+  --string-color: var(--ink);
+  --font-family: var(--sans);
+  --font-size: 11px;
+  --input-font-size: 11px;
+  --widget-border-radius: 999px;
+  --folder-indent: 0px;
+}
+body .lil-gui.root {
+  --width: 280px;
+  position: fixed;
+  top: auto !important;
+  right: 24px !important;
+  bottom: 68px;
+  z-index: 3;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  border: 1px solid var(--ink);
+  border-radius: 18px;
+  padding: 6px 4px;
+}
+.lil-gui .title {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+}
+.lil-gui.root > .title {
+  display: none;
+}
+.lil-gui .controller .name {
+  letter-spacing: 0.04em;
+}
+.lil-gui input[type='text'] {
+  border-radius: 6px;
+}
+.lil-gui .controller.color .display {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.lil-gui button {
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+}
+
+/* portrait frames: captions above and below the word instead of beside it */
+@media (orientation: portrait) {
+  #hero {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 5vmin;
+  }
+  #hero .rule {
+    display: none;
+  }
+  #capL {
+    order: 0;
+    flex-basis: 100%;
+  }
+  #word {
+    order: 1;
+  }
+  #capR {
+    order: 2;
+    flex-basis: 100%;
+  }
+}
+/* vertical reels: labels sized for a phone screen */
+body.rec.tall .label {
+  font-size: 1.75vmin;
+}
+body.rec.tall #hero .cap {
+  font-size: 1.85vmin;
+}
+body.rec.tall #top .num {
+  font-size: 2.3vmin;
+  width: 6.5vmin;
+}
+body.rec.tall #live {
+  width: 1.5vmin;
+  height: 1.5vmin;
+}
+
+@media (max-width: 640px) {
+  #hero .cap,
+  #hero .rule {
+    display: none;
+  }
+  .lil-gui.root {
+    left: 16px;
+    right: 16px;
+    --width: auto;
+  }
+}

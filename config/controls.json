@@ -1,0 +1,108 @@
+{
+  "folders": [
+    {
+      "name": "Dots",
+      "controls": [
+        { "key": "spacing", "min": 4, "max": 24, "step": 1, "onChange": "retarget" },
+        { "key": "dotSize", "label": "size", "min": 0.1, "max": 1.5, "step": 0.01 },
+        { "key": "shape", "type": "select", "options": "shapes" },
+        { "key": "response", "label": "grow / shrink speed", "min": 0.02, "max": 1, "step": 0.01 }
+      ]
+    },
+    {
+      "name": "Voice",
+      "controls": [
+        { "key": "gain", "label": "mic gain", "min": 0.2, "max": 6, "step": 0.05 },
+        { "key": "gate", "label": "noise gate", "min": 0, "max": 0.6, "step": 0.01 },
+        { "key": "smoothing", "label": "smoothing", "min": 0, "max": 1, "step": 0.01 },
+        { "key": "swell", "label": "swell (loudness)", "min": 0, "max": 3, "step": 0.05 },
+        { "key": "wave", "label": "ripple (pitch)", "min": 0, "max": 2, "step": 0.05 },
+        { "key": "burst", "label": "scatter (s, f, sh)", "min": 0, "max": 3, "step": 0.05 },
+        { "key": "kick", "label": "kick (each word)", "min": 0, "max": 3, "step": 0.05 },
+        { "key": "tremble", "min": 0, "max": 2, "step": 0.05 }
+      ]
+    },
+    {
+      "name": "Text",
+      "controls": [
+        { "key": "idleText", "label": "idle text", "type": "text", "onChange": "retarget" },
+        { "key": "maxWords", "label": "words on screen", "min": 1, "max": 8, "step": 1, "onChange": "retarget" },
+        { "key": "hold", "label": "keep text (seconds)", "min": 0.5, "max": 10, "step": 0.1 },
+        { "key": "lang", "label": "language (en-US, uk-UA)", "type": "text", "onChange": "language" },
+        { "key": "textScale", "label": "size", "min": 0.2, "max": 1.4, "step": 0.01, "onChange": "retarget" },
+        { "key": "font", "type": "select", "options": "fonts", "onChange": "font" },
+        { "key": "weight", "min": 100, "max": 900, "step": 100, "onChange": "font" },
+        { "key": "italic", "type": "boolean", "onChange": "font" },
+        { "key": "uppercase", "type": "boolean", "onChange": "font" },
+        { "key": "tracking", "label": "letter spacing", "min": -0.15, "max": 0.5, "step": 0.005, "onChange": "font" },
+        { "key": "lineHeight", "label": "line height", "min": 0.6, "max": 1.4, "step": 0.01, "onChange": "font" }
+      ]
+    },
+    {
+      "name": "Look",
+      "controls": [
+        { "key": "mode", "type": "select", "options": ["dots", "blob"], "onChange": "mode" },
+        { "key": "gooBlur", "label": "blob softness", "min": 2, "max": 20, "step": 0.5, "onChange": "mode" },
+        { "key": "palette", "type": "select", "options": "palettes", "onChange": "palette" },
+        { "key": "bg", "label": "background", "type": "color", "onChange": "colors" },
+        { "key": "ink", "label": "dots", "type": "color", "onChange": "colors" }
+      ]
+    },
+    {
+      "name": "Page word",
+      "controls": [
+        { "key": "word", "label": "big word", "type": "text", "onChange": "word" },
+        { "key": "showWord", "label": "show word", "type": "boolean", "onChange": "page" },
+        { "key": "wordScale", "label": "size", "min": 0.2, "max": 2, "step": 0.01, "onChange": "word" },
+        { "key": "offsetY", "label": "move up / down", "min": -0.4, "max": 0.4, "step": 0.005, "onChange": "word" },
+        { "key": "wordOpacity", "label": "opacity", "min": 0, "max": 1, "step": 0.01, "onChange": "word" },
+        { "key": "outline", "label": "outline only", "type": "boolean", "onChange": "word" },
+        { "key": "outlineWidth", "label": "outline width", "min": 0.5, "max": 12, "step": 0.5, "onChange": "word" },
+        { "key": "wordOwnColor", "label": "own color", "type": "boolean", "onChange": "word" },
+        { "key": "wordColor", "label": "word color", "type": "color", "onChange": "word" },
+        { "key": "wordInvert", "label": "invert dots over word", "type": "boolean", "onChange": "blend" }
+      ]
+    },
+    {
+      "name": "Page",
+      "controls": [
+        { "key": "showLabels", "label": "show labels", "type": "boolean", "onChange": "page" },
+        { "key": "num", "label": "number", "type": "text", "onChange": "labels" },
+        { "key": "title", "type": "text", "onChange": "labels" },
+        { "key": "capLeft", "label": "left caption ( / = new line)", "type": "text", "onChange": "labels" },
+        { "key": "capRight", "label": "right caption", "type": "text", "onChange": "labels" }
+      ]
+    },
+    {
+      "name": "Mouse",
+      "controls": [
+        { "key": "mouseMode", "label": "mode", "type": "select", "options": ["repel", "attract", "swirl"] },
+        { "key": "mouseRadius", "label": "radius", "min": 20, "max": 400, "step": 1 },
+        { "key": "mouseForce", "label": "force", "min": 0, "max": 8, "step": 0.1 },
+        { "key": "spring", "label": "spring back", "min": 0.005, "max": 0.3, "step": 0.005 },
+        { "key": "damping", "min": 0.5, "max": 0.98, "step": 0.01 }
+      ]
+    },
+    {
+      "name": "Sound",
+      "controls": [
+        { "key": "sound", "label": "on (use headphones)", "type": "boolean", "onChange": "sound" },
+        { "key": "volume", "min": 0, "max": 1, "step": 0.01, "onChange": "sound" },
+        { "key": "droneVol", "label": "voice pad", "min": 0, "max": 1, "step": 0.01 },
+        { "key": "notesVol", "label": "word bells", "min": 0, "max": 1, "step": 0.01 },
+        { "key": "plucksVol", "label": "mouse plucks", "min": 0, "max": 1, "step": 0.01 },
+        { "key": "reverb", "min": 0, "max": 1, "step": 0.01, "onChange": "sound" },
+        { "key": "root", "type": "select", "options": "roots", "onChange": "sound" },
+        { "key": "scale", "type": "select", "options": "scales" }
+      ]
+    },
+    {
+      "name": "Save",
+      "controls": [
+        { "type": "action", "action": "copy", "label": "copy settings (json)" },
+        { "type": "action", "action": "reset", "label": "reset to default" },
+        { "type": "action", "action": "screenshot", "label": "save image (s)" }
+      ]
+    }
+  ]
+}

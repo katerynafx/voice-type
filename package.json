@@ -1,0 +1,34 @@
+{
+  "name": "voice-type",
+  "version": "1.0.0",
+  "description": "Interactive voice experiment: speech becomes kinetic type made of dots that swell, ripple and scatter with your voice, with live sound",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "docs": "node scripts/gen-settings-docs.js",
+    "docs:check": "node scripts/gen-settings-docs.js --check",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "lil-gui": "0.19.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.9",
+    "puppeteer-core": "25.12.0",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  }
+}
