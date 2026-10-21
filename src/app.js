@@ -1,4 +1,12 @@
-import { clearSaved, createDefaults, loadSettings, presetSettings, writeSaved } from './config/settings.js';
+import {
+  applyGradPalette,
+  clearSaved,
+  createDefaults,
+  loadSettings,
+  presetSettings,
+  writeSaved,
+} from './config/settings.js';
+import { createGradient } from './render/gradient.js';
 import { Voice } from './voice/analysis.js';
 import { MicInput, TimelineInput } from './voice/input.js';
 import { Speech } from './voice/speech.js';
@@ -22,6 +30,7 @@ export function createApp({ search = location.search } = {}) {
 
   const els = {
     canvas: $('c'),
+    bg: $('bg'),
     word: $('word'),
     gooBlur: $('gooBlur'),
     capL: $('capL'),
@@ -38,6 +47,16 @@ export function createApp({ search = location.search } = {}) {
   const p = new Particles();
   const pointer = new Pointer();
   const page = createPage(params, els);
+  const gradient = createGradient(els.bg, params);
+  page.drawBackground = (o, w, h) => {
+    if (params.background === 'gradient' && gradient.available) gradient.drawTo(o, w, h);
+    else {
+      o.fillStyle = params.bg;
+      o.fillRect(0, 0, w, h);
+    }
+  };
+  const gradientOn = () => params.background === 'gradient' && gradient.available;
+
   const audio = createAudio(params, { record });
   const voice = new Voice();
   const phrase = new Phrase();
@@ -87,6 +106,7 @@ export function createApp({ search = location.search } = {}) {
     els.canvas.height = app.H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     p.resize(app.W, app.H);
+    gradient.resize?.();
     page.fitWord();
     app.retarget();
   };
@@ -94,6 +114,7 @@ export function createApp({ search = location.search } = {}) {
   // ----- one frame -----
   const frame = (t, dt, raw, onsetSteps) => {
     voice.update(raw, dt, params);
+    if (gradientOn()) gradient.render(dt, voice.level);
     show(phrase.text(t, params.hold, params.maxWords));
     if (phrase.words.length && phrase.expired(t, params.hold)) words = 0;
     const onset = voice.takeOnset();
@@ -197,7 +218,10 @@ export function createApp({ search = location.search } = {}) {
     updateSoundButton();
   };
 
+  const applyGradient = (app.applyGradient = () => document.body.classList.toggle('gradient', gradientOn()));
+
   const applyAll = () => {
+    applyGradient();
     app.rebuild();
     page.applyAll();
     app.soundChanged();
@@ -209,6 +233,11 @@ export function createApp({ search = location.search } = {}) {
       params,
       {
         retarget: app.retarget,
+        gradient: applyGradient,
+        gradPalette: () => {
+          applyGradPalette(params);
+          panel.refresh();
+        },
         mode: page.mode,
         palette: () => {
           page.palette();
@@ -283,6 +312,7 @@ export function createApp({ search = location.search } = {}) {
   addEventListener('resize', app.rebuild);
   document.fonts?.ready.then(app.retarget);
 
+  applyGradient();
   app.rebuild();
   page.applyAll();
   updateSoundButton();

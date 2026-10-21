@@ -1,5 +1,6 @@
 import defaults from '../../config/defaults.json';
 import presets from '../../config/presets.json';
+import gradients from '../../config/gradients.json';
 
 export const SAVE_KEY = 'voice-type-settings';
 export const PRESETS = presets;
@@ -9,9 +10,17 @@ export function createDefaults() {
   return { ...defaults };
 }
 
+/** Copy the five colours of the named gradient into g1..g5 (unknown names change nothing). */
+export function applyGradPalette(params, name = params.gradPalette) {
+  (gradients[name] || []).forEach((c, i) => (params[`g${i + 1}`] = c));
+  return params;
+}
+
 /** Defaults plus one preset's values. Unknown preset names give the plain defaults. */
 export function presetSettings(name) {
-  return { ...defaults, ...(presets[name] || {}) };
+  const p = { ...defaults, ...(presets[name] || {}) };
+  if (presets[name]?.gradPalette) applyGradPalette(p);
+  return p;
 }
 
 /** Apply saved values: unknown keys and values of the wrong type are ignored. */
@@ -70,5 +79,7 @@ export function loadSettings({ search = '', storage, record = false } = {}) {
   const params = presetSettings(new URLSearchParams(search).get('preset'));
   if (!record) applySaved(params, readSaved(storage));
   applyQuery(params, search);
+  const q = new URLSearchParams(search);
+  if (q.has('gradPalette') && !q.has('g1')) applyGradPalette(params);
   return params;
 }

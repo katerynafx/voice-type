@@ -111,8 +111,11 @@ export function createPage(params, els) {
     out.width = c.width;
     out.height = c.height;
     const o = out.getContext('2d');
-    o.fillStyle = params.bg;
-    o.fillRect(0, 0, out.width, out.height);
+    if (page.drawBackground) page.drawBackground(o, out.width, out.height);
+    else {
+      o.fillStyle = params.bg;
+      o.fillRect(0, 0, out.width, out.height);
+    }
     if (params.showWord) {
       const b = els.word.getBoundingClientRect();
       const col = params.wordOwnColor ? params.wordColor : params.ink;

@@ -289,6 +289,92 @@
       ]
     },
     {
+      "name": "Background",
+      "controls": [
+        {
+          "key": "background",
+          "label": "background",
+          "type": "select",
+          "options": ["solid", "gradient"],
+          "onChange": "gradient"
+        },
+        {
+          "key": "gradPalette",
+          "label": "gradient colors",
+          "type": "select",
+          "options": "gradients",
+          "onChange": "gradPalette"
+        },
+        {
+          "key": "g1",
+          "label": "color 1 (top left)",
+          "type": "color"
+        },
+        {
+          "key": "g2",
+          "label": "color 2 (top right)",
+          "type": "color"
+        },
+        {
+          "key": "g3",
+          "label": "color 3 (middle)",
+          "type": "color"
+        },
+        {
+          "key": "g4",
+          "label": "color 4 (bottom left)",
+          "type": "color"
+        },
+        {
+          "key": "g5",
+          "label": "color 5 (bottom right)",
+          "type": "color"
+        },
+        {
+          "key": "gradSoft",
+          "label": "softness",
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        {
+          "key": "gradDrift",
+          "label": "drift distance",
+          "min": 0,
+          "max": 2,
+          "step": 0.01
+        },
+        {
+          "key": "gradSpeed",
+          "label": "drift speed",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.01
+        },
+        {
+          "key": "gradAngle",
+          "label": "rotate",
+          "min": -180,
+          "max": 180,
+          "step": 1
+        },
+        {
+          "key": "gradGrain",
+          "label": "grain",
+          "min": 0,
+          "max": 0.4,
+          "step": 0.005
+        },
+        {
+          "key": "gradVoice",
+          "label": "reacts to voice",
+          "min": 0,
+          "max": 2,
+          "step": 0.01
+        }
+      ]
+    },
+    {
       "name": "Page word",
       "controls": [
         {

@@ -1,4 +1,7 @@
 import { ORDERS } from '../sim/particles.js';
+import gradients from '../../config/gradients.json';
+
+export const GRADIENTS = gradients;
 
 // Fixed option lists. config/controls.json refers to them by name ("options": "palettes").
 
@@ -46,6 +49,7 @@ export const SHAPES = ['circle', 'square', 'diamond', 'ring', 'line'];
 export const OPTIONS = {
   shapes: SHAPES,
   orders: ORDERS,
+  gradients: Object.keys(GRADIENTS),
   palettes: Object.keys(PALETTES),
   scales: Object.keys(SCALES),
   roots: Object.keys(ROOTS),

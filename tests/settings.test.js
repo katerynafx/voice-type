@@ -50,3 +50,27 @@ describe('settings', () => {
     expect(presetSettings('nope')).toEqual(defaults);
   });
 });
+
+describe('gradients', () => {
+  it('every gradient has five hex colors', async () => {
+    const { default: gradients } = await import('../config/gradients.json');
+    for (const [name, colors] of Object.entries(gradients)) {
+      expect(colors, name).toHaveLength(5);
+      for (const c of colors) expect(c).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+  });
+
+  it('a gradient preset fills the five colors from its palette', async () => {
+    const { default: gradients } = await import('../config/gradients.json');
+    const p = presetSettings('Gradient Soft');
+    expect(p.background).toBe('gradient');
+    expect([p.g1, p.g2, p.g3, p.g4, p.g5]).toEqual(gradients.Soft);
+  });
+
+  it('?gradPalette= picks the colors unless colors are given too', () => {
+    expect(loadSettings({ search: '?gradPalette=Ocean', storage: memoryStorage(null) }).g1).toBe('#0b1d6e');
+    expect(loadSettings({ search: '?gradPalette=Ocean&g1=%23ffffff', storage: memoryStorage(null) }).g1).toBe(
+      '#ffffff',
+    );
+  });
+});

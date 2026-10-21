@@ -65,7 +65,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together
 4. **Voice forces:** loudness swells the dots and shakes them, pitch sets a travelling wave (low voice = long slow wave, high voice = tight fast wave), hissy sounds push the dots outward, and each new word kicks them. Every dot sits on a spring at its place in the text.
 5. **Cursor:** repels, attracts or swirls the dots, and fast swipes drag them along.
 6. **Motion (panel group "Motion"):** how the text changes into the next one. `change order` (left to right, top to bottom, centre out, random ...) pairs old dots with new places, `change wave` makes the dots start moving one after another over a number of seconds, `burst` and `swirl` kick each dot when its turn comes, `pull to letters` and `friction` set the spring (low friction overshoots and wobbles), `air flow` and `gravity` move the dots all the time, `speed limit` caps how fast they can go. With the streaks shape, `streak length` and `streak width` set how the lines look.
-7. **Page:** a giant word ("VOICE") with side captions sits behind the canvas, in the same layout as FORM and BODY.
+7. **Background:** `background = gradient` swaps the flat colour for an animated gradient drawn by a small WebGL shader (no extra library): five colour blobs on a soft blend, warped like smoke, with film grain. Pick a palette (Lumina, Soft, Sunset, Ocean, Mono) or set the five colours yourself; `softness`, `drift distance`, `drift speed`, `rotate` and `grain` shape it, and `reacts to voice` makes it move faster and the middle colour swell when you speak. Palettes live in `config/gradients.json`. The saved image and the reels include the gradient. Press `b` to switch.
+8. **Page:** a giant word ("VOICE") with side captions sits behind the canvas, in the same layout as FORM and BODY.
 
 ## Sound
 
@@ -84,11 +85,11 @@ All sound goes through a generated convolution reverb and a compressor.
 Press **Settings** (bottom right) or `g`.
 
 - Every change is **saved automatically** in this browser (localStorage) and restored on the next visit. **Reset to default** clears it.
-- **Presets** (top of the panel): Round dots (default), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust. Add your own in `config/presets.json`.
+- **Presets** (top of the panel): Round dots (default), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust, Gradient Lumina, Gradient Soft, Gradient Sunset. Add your own in `config/presets.json`.
 - **Copy settings (JSON)** copies the current values. Paste them over `config/defaults.json` to make them the new defaults, then run `npm run docs`.
 - Any value can also be set from the URL, e.g. `?spacing=5&shape=ring` or `?preset=Gooey`. URL values win over saved ones.
 
-Keys: `T` or `Enter` type a phrase, `1` dots, `2` blob, `space` next palette, `w` word, `m` mute, `s` save image, `+`/`-` density, `g` settings.
+Keys: `T` or `Enter` type a phrase, `1` dots, `2` blob, `space` next palette, `b` gradient on/off, `w` word, `m` mute, `s` save image, `+`/`-` density, `g` settings.
 
 To add or change a setting, edit `config/defaults.json` (value) and `config/controls.json` (panel entry), and read it from `params` in the code. A test checks that the two files stay in sync.
 
@@ -141,6 +142,19 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | palette | `night` |
 |  | bg (background) | `#0a208f` |
 |  | ink (dots) | `#f2efe9` |
+| **Background** | background | `solid` |
+|  | gradPalette (gradient colors) | `Lumina` |
+|  | g1 (color 1 (top left)) | `#5b2c9c` |
+|  | g2 (color 2 (top right)) | `#f08a34` |
+|  | g3 (color 3 (middle)) | `#f7c755` |
+|  | g4 (color 4 (bottom left)) | `#b45bb4` |
+|  | g5 (color 5 (bottom right)) | `#3f2a7a` |
+|  | gradSoft (softness) | 0.55 |
+|  | gradDrift (drift distance) | 0.6 |
+|  | gradSpeed (drift speed) | 0.25 |
+|  | gradAngle (rotate) | 0 |
+|  | gradGrain (grain) | 0.08 |
+|  | gradVoice (reacts to voice) | 0.6 |
 | **Page word** | word (big word) | `VOICE` |
 |  | showWord (show word) | on |
 |  | wordScale (size) | 0.86 |

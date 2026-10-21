@@ -24,6 +24,10 @@ export function installKeys(app) {
         e.preventDefault();
         app.openTyping();
         return;
+      case 'b':
+        params.background = params.background === 'gradient' ? 'solid' : 'gradient';
+        app.applyGradient();
+        break;
       case 'w':
         params.showWord = !params.showWord;
         page.page();

@@ -38,5 +38,20 @@
     "stagger": 0.5,
     "damping": 0.9,
     "spring": 0.05
+  },
+  "Gradient Lumina": {
+    "background": "gradient",
+    "gradPalette": "Lumina",
+    "ink": "#ffffff"
+  },
+  "Gradient Soft": {
+    "background": "gradient",
+    "gradPalette": "Soft",
+    "ink": "#ffffff"
+  },
+  "Gradient Sunset": {
+    "background": "gradient",
+    "gradPalette": "Sunset",
+    "ink": "#ffffff"
   }
 }
