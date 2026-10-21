@@ -10,6 +10,7 @@
 //
 // <voice file>: any audio or video file ffmpeg can read.
 // --say: the transcript. Words are spread over the stretches where the voice is loud (by length).
+// --align: a dry copy of the voice (no echo) used only to time the words, when --voice has reverb on it.
 // --words: a JSON file [{ "t": 0.8, "text": "hello" }, ...] with your own timings instead.
 //
 // Writes <name>-horizontal.mp4, -horizontal-cursor.mp4, -vertical.mp4, -vertical-cursor.mp4.
@@ -50,37 +51,44 @@ mkdirSync(outDir, { recursive: true });
 
 // 1. decode the voice to mono floats and analyse it once per video frame
 const SR = 22050;
-const pcm = execFileSync(
-  'ffmpeg',
-  [
-    '-v',
-    'error',
-    '-i',
-    resolve(voiceFile),
-    ...(opt('dur') ? ['-t', opt('dur')] : []),
-    '-ac',
-    '1',
-    '-ar',
-    String(SR),
-    '-f',
-    'f32le',
-    '-',
-  ],
-  { maxBuffer: 1 << 30 },
-);
-const samples = new Float32Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.byteLength / 4));
+const need = blockSize(SR);
+const decode = (file) => {
+  const pcm = execFileSync(
+    'ffmpeg',
+    [
+      '-v',
+      'error',
+      '-i',
+      resolve(file),
+      ...(opt('dur') ? ['-t', opt('dur')] : []),
+      '-ac',
+      '1',
+      '-ar',
+      String(SR),
+      '-f',
+      'f32le',
+      '-',
+    ],
+    { maxBuffer: 1 << 30 },
+  );
+  return new Float32Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.byteLength / 4));
+};
+const analyse = (samples, frames) => {
+  const out = [];
+  for (let i = 0; i < frames; i++) {
+    const end = Math.min(samples.length, Math.round((i / fps + 0.02) * SR));
+    const block = new Float32Array(need);
+    const from = Math.max(0, end - need);
+    block.set(samples.subarray(from, end), need - (end - from));
+    const a = analyzeBlock(block, SR);
+    out.push([+a.rms.toFixed(5), +a.pitch.toFixed(1), +a.zcr.toFixed(4)]);
+  }
+  return out;
+};
+const samples = decode(voiceFile);
 const seconds = samples.length / SR + tail;
 const frames = Math.ceil(seconds * fps);
-const need = blockSize(SR);
-const features = [];
-for (let i = 0; i < frames; i++) {
-  const end = Math.min(samples.length, Math.round((i / fps + 0.02) * SR));
-  const block = new Float32Array(need);
-  const from = Math.max(0, end - need);
-  block.set(samples.subarray(from, end), need - (end - from));
-  const a = analyzeBlock(block, SR);
-  features.push([+a.rms.toFixed(5), +a.pitch.toFixed(1), +a.zcr.toFixed(4)]);
-}
+const features = analyse(samples, frames);
 writeFileSync(join(work, 'features.json'), JSON.stringify({ fps, frames: features }));
 console.log(`voice ${basename(voiceFile)}: ${seconds.toFixed(1)} s, ${frames} frames at ${fps} fps`);
 
@@ -89,7 +97,8 @@ let words;
 if (opt('words')) words = JSON.parse(readFileSync(resolve(opt('words')), 'utf8'));
 else {
   const v = new Voice(); // same loudness curve the page uses, so words start when the dots react
-  const levels = features.map(([r, p, z]) => v.update({ rms: r, pitch: p, zcr: z }, 1 / fps).level);
+  const dry = opt('align') ? analyse(decode(opt('align')), frames) : features;
+  const levels = dry.map(([r, p, z]) => v.update({ rms: r, pitch: p, zcr: z }, 1 / fps).level);
   words = alignTranscript(opt('say'), levels, fps, { threshold: 0.05 });
 }
 writeFileSync(join(work, 'words.json'), JSON.stringify(words));

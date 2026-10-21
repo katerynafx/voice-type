@@ -1,7 +1,7 @@
 # Recording videos
 
 ```bash
-npm run render -- <voice file> --say "what is said" [--words words.json] [--name <name>]
+npm run render -- <voice file> --say "what is said" [--words words.json] [--align dry.wav] [--name <name>]
                   [--hq "<settings>"] [--vq "<settings>"] [--fps 30] [--tail 1.5] [--dur 20]
                   [--voicevol 1] [--musicvol 0.5] [--out <dir>] [--formats h,v] [--keep]
 ```
@@ -27,3 +27,7 @@ npm run render -- <voice file> --say "what is said" [--words words.json] [--name
 ## Recording tips
 
 15 to 30 s, quiet room, microphone close, one clear sentence at a time with short pauses (each pause lets the text return to the idle word). Vary loudness and pitch on purpose, and say a few hissy words (sun, fish, sshh): those make the dots scatter.
+
+## Reverb or echo on the voice
+
+If the voice file has echo or reverb on it, the tails fill the pauses and the words get timed wrongly. Pass the dry recording with `--align <dry file>`: it is used only to time the words, while the processed voice is still what you hear and what the dots react to. Sentences (split at . ! ?) are matched to the long pauses of the voice, so keep a pause of about a second between sentences. For one sentence per screen, set `hold` below the pause length, e.g. `--hq "hold=1.3&maxWords=6"`.

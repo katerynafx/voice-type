@@ -62,6 +62,16 @@ describe('words', () => {
     for (const w of out) expect(w.t < 3 || (w.t >= 5 && w.t < 6)).toBe(true); // never in the silence
   });
 
+  it('alignTranscript puts each sentence in its own stretch when the pauses match', () => {
+    const fps = 10;
+    // two sentences, 2 s of speech each, a 3 s pause between them
+    const levels = [...Array(20).fill(0.5), ...Array(30).fill(0), ...Array(20).fill(0.5)];
+    const out = alignTranscript('one two. three four five six.', levels, fps);
+    expect(out.map((w) => w.text)).toEqual(['one', 'two.', 'three', 'four', 'five', 'six.']);
+    expect(out[1].t).toBeLessThan(2); // first sentence stays inside 0..2 s
+    expect(out[2].t).toBeGreaterThanOrEqual(5); // second sentence starts after the pause
+  });
+
   it('alignTranscript without any speech still returns every word', () => {
     expect(alignTranscript('a b c', [0, 0, 0], 10)).toHaveLength(3);
     expect(alignTranscript('', [1, 1], 10)).toEqual([]);
