@@ -254,26 +254,29 @@ body .lil-gui.root {
   font-size: 10px;
 }
 
-/* portrait frames: captions above and below the word instead of beside it */
+/* portrait frames: captions go to the top and bottom edges, clear of the words in the middle */
 @media (orientation: portrait) {
   #hero {
-    flex-wrap: wrap;
+    top: 0;
+    bottom: 0;
+    transform: none;
+    padding: 0;
     justify-content: center;
-    row-gap: 5vmin;
   }
   #hero .rule {
     display: none;
   }
-  #capL {
-    order: 0;
-    flex-basis: 100%;
+  #hero .cap {
+    position: absolute;
+    left: var(--m);
   }
-  #word {
-    order: 1;
+  #capL {
+    top: max(13vh, 90px);
   }
   #capR {
-    order: 2;
-    flex-basis: 100%;
+    bottom: max(13vh, 90px);
+    left: auto;
+    right: var(--m);
   }
 }
 /* vertical reels: labels sized for a phone screen */
