@@ -65,7 +65,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together
 4. **Voice forces:** loudness swells the dots and shakes them, pitch sets a travelling wave (low voice = long slow wave, high voice = tight fast wave), hissy sounds push the dots outward, and each new word kicks them. Every dot sits on a spring at its place in the text.
 5. **Cursor:** repels, attracts or swirls the dots, and fast swipes drag them along.
 6. **Motion (panel group "Motion"):** how the text changes into the next one. `change order` (left to right, top to bottom, centre out, random ...) pairs old dots with new places, `change wave` makes the dots start moving one after another over a number of seconds, `burst` and `swirl` kick each dot when its turn comes, `pull to letters` and `friction` set the spring (low friction overshoots and wobbles), `air flow` and `gravity` move the dots all the time, `speed limit` caps how fast they can go. With the streaks shape, `streak length` and `streak width` set how the lines look.
-7. **Background:** `background = gradient` swaps the flat colour for an animated gradient drawn by a small WebGL shader (no extra library): five colour blobs on a soft blend, warped like smoke, with film grain. Pick a palette (Lumina, Soft, Sunset, Ocean, Mono) or set the five colours yourself; `softness`, `drift distance`, `drift speed`, `rotate` and `grain` shape it, and `reacts to voice` makes it move faster and the middle colour swell when you speak. Palettes live in `config/gradients.json`. The saved image and the reels include the gradient. Press `b` to switch.
+7. **Background:** `background = gradient` swaps the flat colour for an animated gradient drawn by a small WebGL shader (no extra library): five colour blobs on a soft blend, warped like smoke, with film grain. Pick a palette (Lumina, Soft, Sunset, Ocean, Mono) or set the five colours yourself; `softness`, `drift distance`, `drift speed` (0 freezes it), `smoke warp` (the colours slowly bend), `breathing` (blobs grow and shrink), `rotate` and `grain` shape it. The grain has its own `grain speed` (0 = still, like paper; higher = film flicker) and does not follow the drift speed, and `reacts to voice` makes it move faster and the middle colour swell when you speak. Palettes live in `config/gradients.json`. The saved image and the reels include the gradient. Press `b` to switch.
 8. **Page:** a giant word ("VOICE") with side captions sits behind the canvas, in the same layout as FORM and BODY.
 
 ## Sound
@@ -151,9 +151,12 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | g5 (color 5 (bottom right)) | `#3f2a7a` |
 |  | gradSoft (softness) | 0.55 |
 |  | gradDrift (drift distance) | 0.6 |
-|  | gradSpeed (drift speed) | 0.25 |
+|  | gradSpeed (drift speed (0 = frozen)) | 0.25 |
+|  | gradBreath (breathing (blobs grow and shrink)) | 0.3 |
+|  | gradWarp (smoke warp) | 0.3 |
 |  | gradAngle (rotate) | 0 |
 |  | gradGrain (grain) | 0.08 |
+|  | gradGrainSpeed (grain speed (0 = still)) | 0 |
 |  | gradVoice (reacts to voice) | 0.6 |
 | **Page word** | word (big word) | `VOICE` |
 |  | showWord (show word) | on |
