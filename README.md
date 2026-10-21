@@ -37,7 +37,7 @@ Allow microphone access and talk. Click once to enable sound (use headphones, or
 config/
   defaults.json     every default value (the single source of truth)
   controls.json     how each value appears in the panel: group, label, range, step
-  presets.json      named looks: Round dots (default), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust
+  presets.json      named looks: Sunset dust (default), Classic blue (the first flat blue look), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust
 src/
   main.js           entry: build the app, then start the loop (or record mode)
   app.js            wires voice, speech, text, dots, page, sound and panel together
@@ -85,7 +85,7 @@ All sound goes through a generated convolution reverb and a compressor.
 Press **Settings** (bottom right) or `g`.
 
 - Every change is **saved automatically** in this browser (localStorage) and restored on the next visit. **Reset to default** clears it.
-- **Presets** (top of the panel): Round dots (default), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust, Gradient Lumina, Gradient Soft, Gradient Sunset. Add your own in `config/presets.json`.
+- **Presets** (top of the panel): Sunset dust (default), Fine rings, Streaks, Gooey, Wave change, Explode and gather, Falling dust, Gradient Lumina, Gradient Soft, Gradient Sunset. Add your own in `config/presets.json`.
 - **Copy settings (JSON)** copies the current values. Paste them over `config/defaults.json` to make them the new defaults, then run `npm run docs`.
 - Any value can also be set from the URL, e.g. `?spacing=5&shape=ring` or `?preset=Gooey`. URL values win over saved ones.
 
@@ -103,52 +103,52 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 
 | Group | Setting | Value |
 |---|---|---|
-| **Dots** | spacing | 7 |
-|  | dotSize (size) | 0.62 |
+| **Dots** | spacing | 4 |
+|  | dotSize (size) | 0.39 |
 |  | shape | `circle` |
-|  | response (grow / shrink speed) | 0.2 |
-|  | trail (streak length (streaks shape)) | 1.6 |
-|  | trailWidth (streak width) | 0.45 |
-| **Voice** | gain (mic gain) | 1 |
-|  | gate (noise gate) | 0.1 |
-|  | smoothing | 0.5 |
-|  | swell (swell (loudness)) | 0.9 |
-|  | wave (ripple (pitch)) | 0.55 |
-|  | burst (scatter (s, f, sh)) | 0.8 |
-|  | kick (kick (each word)) | 0.8 |
-|  | tremble | 0.35 |
-| **Motion** | spring (pull to letters) | 0.1 |
-|  | damping (friction (low = overshoot)) | 0.8 |
+|  | response (grow / shrink speed) | 0.65 |
+|  | trail (streak length (streaks shape)) | 0.7 |
+|  | trailWidth (streak width) | 0.14 |
+| **Voice** | gain (mic gain) | 2.15 |
+|  | gate (noise gate) | 0.16 |
+|  | smoothing | 1 |
+|  | swell (swell (loudness)) | 0.5 |
+|  | wave (ripple (pitch)) | 0 |
+|  | burst (scatter (s, f, sh)) | 0 |
+|  | kick (kick (each word)) | 0 |
+|  | tremble | 0 |
+| **Motion** | spring (pull to letters) | 0.36 |
+|  | damping (friction (low = overshoot)) | 0.5 |
 |  | order (change order) | `left to right` |
-|  | stagger (change wave (seconds)) | 0 |
-|  | morphScatter (burst when changing) | 0 |
-|  | morphSwirl (swirl when changing) | 0 |
-|  | turbulence (air flow) | 0 |
-|  | gravity | 0 |
-|  | speedLimit (speed limit) | 80 |
+|  | stagger (change wave (seconds)) | 0.05 |
+|  | morphScatter (burst when changing) | 6 |
+|  | morphSwirl (swirl when changing) | -4.1 |
+|  | turbulence (air flow) | 1.2 |
+|  | gravity | -2 |
+|  | speedLimit (speed limit) | 85 |
 | **Text** | idleText (idle text) | `VOICE` |
-|  | maxWords (words on screen) | 3 |
-|  | hold (keep text (seconds)) | 3 |
+|  | maxWords (words on screen) | 8 |
+|  | hold (keep text (seconds)) | 4 |
 |  | lang (language (en-US, uk-UA)) | `en-US` |
-|  | textScale (size) | 0.9 |
+|  | textScale (size) | 0.8 |
 |  | font | `Arial Black` |
 |  | weight | 900 |
 |  | italic | off |
 |  | uppercase | on |
 |  | tracking (letter spacing) | 0 |
-|  | lineHeight (line height) | 0.95 |
+|  | lineHeight (line height) | 1 |
 | **Look** | mode | `dots` |
-|  | gooBlur (blob softness) | 9 |
+|  | gooBlur (blob softness) | 8 |
 |  | palette | `night` |
-|  | bg (background) | `#0a208f` |
-|  | ink (dots) | `#f2efe9` |
-| **Background** | background | `solid` |
-|  | gradPalette (gradient colors) | `Lumina` |
-|  | g1 (color 1 (top left)) | `#5b2c9c` |
-|  | g2 (color 2 (top right)) | `#f08a34` |
-|  | g3 (color 3 (middle)) | `#f7c755` |
-|  | g4 (color 4 (bottom left)) | `#b45bb4` |
-|  | g5 (color 5 (bottom right)) | `#3f2a7a` |
+|  | bg (background) | `#111111` |
+|  | ink (dots) | `#ffffff` |
+| **Background** | background | `gradient` |
+|  | gradPalette (gradient colors) | `Sunset` |
+|  | g1 (color 1 (top left)) | `#f4b33a` |
+|  | g2 (color 2 (top right)) | `#c0402f` |
+|  | g3 (color 3 (middle)) | `#e8742a` |
+|  | g4 (color 4 (bottom left)) | `#0d0b10` |
+|  | g5 (color 5 (bottom right)) | `#8a3aaa` |
 |  | gradSoft (softness) | 0.55 |
 |  | gradDrift (drift distance) | 0.6 |
 |  | gradSpeed (drift speed (0 = frozen)) | 0.25 |
@@ -160,7 +160,7 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | gradVoice (reacts to voice) | 0.6 |
 | **Page word** | word (big word) | `VOICE` |
 |  | showWord (show word) | on |
-|  | wordScale (size) | 0.86 |
+|  | wordScale (size) | 1.1 |
 |  | offsetY (move up / down) | 0 |
 |  | wordOpacity (opacity) | 0 |
 |  | outline (outline only) | off |
@@ -174,16 +174,16 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | capLeft (left caption ( / = new line)) | `Realtime / Voice / Web Audio` |
 |  | capRight (right caption) | `Interactive / Visual study / 003` |
 | **Mouse** | mouseMode (mode) | `repel` |
-|  | mouseRadius (radius) | 90 |
-|  | mouseForce (force) | 2.1 |
+|  | mouseRadius (radius) | 371 |
+|  | mouseForce (force) | 8 |
 | **Sound** | sound (on (use headphones)) | off |
-|  | volume | 0.6 |
-|  | droneVol (voice pad) | 0.5 |
-|  | notesVol (word bells) | 0.6 |
-|  | plucksVol (mouse plucks) | 0.6 |
-|  | reverb | 0.71 |
-|  | root | `C` |
-|  | scale | `lydian` |
+|  | volume | 0.09 |
+|  | droneVol (voice pad) | 0 |
+|  | notesVol (word bells) | 0 |
+|  | plucksVol (mouse plucks) | 1 |
+|  | reverb | 1 |
+|  | root | `G` |
+|  | scale | `major pentatonic` |
 
 <!-- settings:end -->
 <!-- prettier-ignore-end -->
