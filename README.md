@@ -106,18 +106,18 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 | **Dots** | spacing | 4 |
 |  | dotSize (size) | 0.39 |
 |  | shape | `circle` |
-|  | response (grow / shrink speed) | 0.65 |
-|  | trail (streak length (streaks shape)) | 0.7 |
-|  | trailWidth (streak width) | 0.14 |
-| **Voice** | gain (mic gain) | 2.15 |
-|  | gate (noise gate) | 0.16 |
-|  | smoothing | 1 |
-|  | swell (swell (loudness)) | 0.5 |
+|  | response (grow / shrink speed) | 0.21 |
+|  | trail (streak length (streaks shape)) | 2.8 |
+|  | trailWidth (streak width) | 0.12 |
+| **Voice** | gain (mic gain) | 4.1 |
+|  | gate (noise gate) | 0.21 |
+|  | smoothing | 0.34 |
+|  | swell (swell (loudness)) | 1 |
 |  | wave (ripple (pitch)) | 0 |
-|  | burst (scatter (s, f, sh)) | 0 |
-|  | kick (kick (each word)) | 0 |
-|  | tremble | 0 |
-| **Motion** | spring (pull to letters) | 0.36 |
+|  | burst (scatter (s, f, sh)) | 1 |
+|  | kick (kick (each word)) | 0.4 |
+|  | tremble | 0.95 |
+| **Motion** | spring (pull to letters) | 0.285 |
 |  | damping (friction (low = overshoot)) | 0.5 |
 |  | order (change order) | `left to right` |
 |  | stagger (change wave (seconds)) | 0.05 |
@@ -127,7 +127,7 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | gravity | -2 |
 |  | speedLimit (speed limit) | 85 |
 | **Text** | idleText (idle text) | `VOICE` |
-|  | maxWords (words on screen) | 8 |
+|  | maxWords (words on screen) | 3 |
 |  | hold (keep text (seconds)) | 4 |
 |  | lang (language (en-US, uk-UA)) | `en-US` |
 |  | textScale (size) | 0.8 |
@@ -157,7 +157,7 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | gradAngle (rotate) | 0 |
 |  | gradGrain (grain) | 0.08 |
 |  | gradGrainSpeed (grain speed (0 = still)) | 0 |
-|  | gradVoice (reacts to voice) | 0.6 |
+|  | gradVoice (reacts to voice) | 1 |
 | **Page word** | word (big word) | `VOICE` |
 |  | showWord (show word) | on |
 |  | wordScale (size) | 1.1 |
@@ -174,9 +174,9 @@ To add or change a setting, edit `config/defaults.json` (value) and `config/cont
 |  | capLeft (left caption ( / = new line)) | `Realtime / Voice / Web Audio` |
 |  | capRight (right caption) | `Interactive / Visual study / 003` |
 | **Mouse** | mouseMode (mode) | `repel` |
-|  | mouseRadius (radius) | 371 |
-|  | mouseForce (force) | 8 |
-| **Sound** | sound (on (use headphones)) | off |
+|  | mouseRadius (radius) | 272 |
+|  | mouseForce (force) | 5.1 |
+| **Sound** | sound (on (use headphones)) | on |
 |  | volume | 0.09 |
 |  | droneVol (voice pad) | 0 |
 |  | notesVol (word bells) | 0 |
